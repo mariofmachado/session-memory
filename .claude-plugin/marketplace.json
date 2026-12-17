@@ -1,0 +1,15 @@
+{
+  "name": "session-memory",
+  "owner": {
+    "name": "Mario F. Machado",
+    "url": "https://github.com/mariofmachado"
+  },
+  "plugins": [
+    {
+      "name": "session-memory",
+      "source": "./",
+      "description": "Two-cadence project memory for coding agents: a cheap end-of-session wrap and a heavier consolidate pass when a workstream closes, so context survives between sessions without bloating.",
+      "version": "1.0.0"
+    }
+  ]
+}

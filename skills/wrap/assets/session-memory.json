@@ -1,0 +1,13 @@
+{
+  "memory_dir": "memory",
+  "repos": [
+    { "path": ".", "push": false }
+  ],
+  "sprint_file": null,
+  "log_ttl_days": 14,
+  "nudge_floor": 4,
+  "nudge_max": 8,
+  "memory_line_word_flag": 200,
+  "sprint_flag": 160,
+  "sprint_cap": 180
+}

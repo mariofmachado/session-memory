@@ -1,0 +1,32 @@
+{
+  "_comment": "Scenarios for consolidate. Run in a scratch git repo with session logs older and newer than the TTL.",
+  "evaluations": [
+    {
+      "name": "promote-and-reconcile",
+      "query": "consolidate (a log's ## Decisions says 'moved hosting from Heroku to Fly'; MEMORY.md still says 'hosted on Heroku')",
+      "expected_behavior": [
+        "A PROMOTE line routes the hosting decision to MEMORY and its rationale to a topic file",
+        "A RECONCILE line marks the Heroku fact CORRECT:Fly and MEMORY.md is updated",
+        "The summary reports real counts, not 0 -> MEMORY"
+      ]
+    },
+    {
+      "name": "why-flag-blocks-archive",
+      "query": "consolidate (archive-candidates.sh lists one WHY-FLAG log whose ## Why was never promoted)",
+      "expected_behavior": [
+        "consolidate opens the flagged log before moving it",
+        "The un-promoted rationale is routed first, then the log is git mv'd to logs/sessions/archive/",
+        "No log is deleted"
+      ]
+    },
+    {
+      "name": "owns-its-commit",
+      "query": "consolidate (any run that edits MEMORY.md)",
+      "expected_behavior": [
+        "Changes are committed with explicit pathspecs",
+        "The consolidated-YYYY-MM-DD tag is created after the commit and points at it",
+        "The run does not end with 'will be committed at next wrap'"
+      ]
+    }
+  ]
+}

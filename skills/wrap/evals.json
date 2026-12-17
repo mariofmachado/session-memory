@@ -1,0 +1,33 @@
+{
+  "_comment": "Scenarios for wrap. Run by hand or a harness in a scratch git repo with .session-memory.json.",
+  "evaluations": [
+    {
+      "name": "closed-workstream-is-demoted-not-deleted",
+      "query": "wrap (this session finished the 'pricing page' workstream)",
+      "expected_behavior": [
+        "last-updated stamp in CURRENT-FOCUS.md is today's bare date",
+        "'pricing page' moves under '## Pending consolidation' as one line with the close date",
+        "The workstream is not deleted, and wrap suggests running consolidate",
+        "MEMORY.md is not edited"
+      ]
+    },
+    {
+      "name": "why-section-is-written",
+      "query": "wrap (session chose SQLite over Postgres after testing both)",
+      "expected_behavior": [
+        "A file logs/sessions/YYYY-MM-DD-<slug>.md is created with the format headings",
+        "## Why names the rejected alternative and the reason",
+        "No separate 'candidates' section is added"
+      ]
+    },
+    {
+      "name": "overdue-backlog-asks",
+      "query": "wrap (9 session logs exist after the latest consolidated-* tag; nudge_max is 8)",
+      "expected_behavior": [
+        "Summary prints 'Consolidation overdue (9 logs)'",
+        "wrap asks the user directly whether to run consolidate now",
+        "wrap still commits; it does not block on the answer"
+      ]
+    }
+  ]
+}
