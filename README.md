@@ -10,6 +10,33 @@ junk drawer. Two skills, two cadences:
   sections of recent logs, moves durable facts into `MEMORY.md` or topic files, fixes
   facts the work made stale, archives old logs, and tags the run. Thorough.
 
+## Status: shared as is
+
+I built this for my own projects and made it public in case it's useful to someone. I
+don't plan to add features.
+
+If you want memory for Claude Code, start with one of these. Both are more complete:
+
+- [Claude Code's auto memory](https://code.claude.com/docs/en/memory) is built in and on
+  by default. Claude takes its own notes and reads them back in later sessions. If you
+  run work in the cloud, [Projects](https://code.claude.com/docs/en/projects) (in beta)
+  have a shared memory too.
+- [claude-mem](https://github.com/thedotmack/claude-mem) records your sessions
+  automatically and makes them searchable. It works with many other agents.
+
+This plugin may still suit you if you want plain markdown files in your own repo, with
+the reasons behind each decision written down. You have to remember to run it, though.
+In my own use, I often didn't.
+
+## Requirements
+
+- [Claude Code](https://code.claude.com/docs)
+- `git`, and a project that is a git repo: the consolidation marker is a git tag and logs
+  are archived with `git mv`
+- A Unix-like shell (macOS or Linux) with `bash`, `awk` and `grep`
+
+Nothing else to install, and no other plugins needed.
+
 ## Why two cadences
 
 Doing everything every session is slow and mostly wasted: routing facts into long-term
@@ -41,9 +68,6 @@ memory/
 3. Point your `CLAUDE.md` (or `AGENTS.md`) at it so every session starts by reading
    `memory/CURRENT-FOCUS.md` and `memory/MEMORY.md`.
 
-The project must be a git repo: the consolidation marker is a git tag and logs are
-archived with `git mv`.
-
 ## Config (`.session-memory.json`)
 
 | Key | Default | What it does |
@@ -58,8 +82,8 @@ archived with `git mv`.
 
 ## Contributing
 
-Issues and pull requests welcome. Keep changes focused on one skill per PR and run the
-skill's evals (`evals.json`) by hand before submitting.
+Forks are welcome, and so are bug fixes. Keep changes focused on one skill per PR and run
+the skill's evals (`evals.json`) by hand before submitting.
 
 ## License
 
